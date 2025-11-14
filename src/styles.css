@@ -1,1 +1,183 @@
 @import "tailwindcss";
+
+/* ========================================
+   PRIMITIVE COLORS (Tailwind Theme)
+   Raw color values available as utilities
+   ======================================== */
+@theme {
+    --color-*: initial;
+    /* Pink primitives */
+    --color-pink-100: #fff2f8;
+    --color-pink-200: #fdcae4;
+    --color-pink-300: #fca4d0;
+    --color-pink-400: #f55daf;
+    --color-pink-500: #eb279d;
+    --color-pink-600: #db049a;
+    --color-pink-700: #c400a2;
+    --color-pink-800: #a700a3;
+    --color-pink-900: #770087;
+
+    /* Neutral primitives */
+    --color-neutral-0: #ffffff;
+    --color-neutral-200: #f9fafc;
+    --color-neutral-300: #f4f4f8;
+    --color-neutral-400: #e3e4eb;
+    --color-neutral-500: #cacbd4;
+    --color-neutral-600: #a8a9b2;
+    --color-neutral-700: #717188;
+    --color-neutral-800: #323241;
+    --color-neutral-1000: #000000;
+
+    /* Green primitives */
+    --color-green-200: #37ff57;
+    --color-green-300: #29e682;
+    --color-green-400: #02bfb0;
+    --color-green-500: #279e82;
+
+    /* Blue primitives */
+    --color-blue-300: #6d9bff;
+    --color-blue-400: #0083d6;
+    --color-blue-500: #007ea6;
+
+    /* Red primitives */
+    --color-red-400: #f34e4e;
+
+    /* Purple primitives */
+    --color-purple-400: #bf6dd8;
+
+    /* Orange primitives */
+    --color-orange-400: #ff995f;
+
+    /* Yellow primitives */
+    --color-yellow-300: #fff500;
+    --color-yellow-500: #ffcd1b;
+}
+
+/* ========================================
+   SEMANTIC TOKENS (CSS Custom Properties)
+   Design tokens that reference primitives
+   ======================================== */
+@layer base {
+    :root {
+        /* Surface tokens */
+        --color-surface-primary: var(--color-neutral-0);
+        --color-surface-secondary: var(--color-neutral-400);
+        --color-surface-contrast: var(--color-neutral-600);
+        --color-surface-heavy-contrast: var(--color-neutral-800);
+        --color-surface-invert: var(--color-neutral-1000);
+        --color-surface-brand: var(--color-pink-100);
+        --color-surface-brand-secondary: var(--color-pink-200);
+        --color-surface-brand-contrast: var(--color-pink-400);
+        --color-surface-brand-heavy-contrast: var(--color-pink-500);
+
+        /* Surface user colors */
+        --color-surface-user-green-1: var(--color-green-400);
+        --color-surface-user-green-2: var(--color-green-500);
+        --color-surface-user-blue-1: var(--color-blue-300);
+        --color-surface-user-blue-2: var(--color-blue-400);
+        --color-surface-user-blue-3: var(--color-blue-500);
+        --color-surface-user-orange-1: var(--color-orange-400);
+        --color-surface-user-purple-1: var(--color-purple-400);
+
+        /* Surface compliments */
+        --color-surface-compliments-yellow-1: var(--color-yellow-300);
+        --color-surface-compliments-gold-1: var(--color-yellow-500);
+        --color-surface-compliments-green-1: var(--color-green-200);
+
+        /* Surface semantic states */
+        --color-surface-positive: var(--color-green-300);
+        --color-surface-negative: var(--color-red-400);
+
+        /* Text tokens */
+        --color-text-primary: var(--color-neutral-1000);
+        --color-text-secondary: var(--color-neutral-800);
+        --color-text-contrast: var(--color-neutral-600);
+        --color-text-invert: var(--color-neutral-0);
+
+        /* Border tokens */
+        --color-border-primary: var(--color-neutral-1000);
+        --color-border-secondary: var(--color-neutral-400);
+        --color-border-invert: var(--color-neutral-0);
+        --color-border-brand: var(--color-pink-400);
+
+        /* Icon tokens */
+        --color-icon-primary: var(--color-neutral-1000);
+        --color-icon-invert: var(--color-neutral-0);
+
+        /* Component tokens - Button */
+        --color-button-primary: var(--color-pink-300);
+        --color-button-primary-hover: var(--color-pink-200);
+        --color-button-primary-focused: var(--color-pink-200);
+        --color-button-primary-pressed: var(--color-pink-400);
+        --color-button-secondary: var(--color-neutral-0);
+        --color-button-secondary-hover: var(--color-neutral-400);
+        --color-button-secondary-focused: var(--color-neutral-400);
+        --color-button-secondary-pressed: var(--color-neutral-600);
+        --color-button-all-disabled: var(--color-neutral-800);
+    }
+}
+
+/* Register semantic tokens as Tailwind utilities */
+@theme inline {
+    /* Surface tokens */
+    --color-surface-primary: var(--color-surface-primary);
+    --color-surface-secondary: var(--color-surface-secondary);
+    --color-surface-contrast: var(--color-surface-contrast);
+    --color-surface-heavy-contrast: var(--color-surface-heavy-contrast);
+    --color-surface-invert: var(--color-surface-invert);
+    --color-surface-brand: var(--color-surface-brand);
+    --color-surface-brand-secondary: var(--color-surface-brand-secondary);
+    --color-surface-brand-contrast: var(--color-surface-brand-contrast);
+    --color-surface-brand-heavy-contrast: var(
+        --color-surface-brand-heavy-contrast
+    );
+
+    /* Surface user colors */
+    --color-surface-user-green-1: var(--color-surface-user-green-1);
+    --color-surface-user-green-2: var(--color-surface-user-green-2);
+    --color-surface-user-blue-1: var(--color-surface-user-blue-1);
+    --color-surface-user-blue-2: var(--color-surface-user-blue-2);
+    --color-surface-user-blue-3: var(--color-surface-user-blue-3);
+    --color-surface-user-orange-1: var(--color-surface-user-orange-1);
+    --color-surface-user-purple-1: var(--color-surface-user-purple-1);
+
+    /* Surface compliments */
+    --color-surface-compliments-yellow-1: var(
+        --color-surface-compliments-yellow-1
+    );
+    --color-surface-compliments-gold-1: var(--color-surface-compliments-gold-1);
+    --color-surface-compliments-green-1: var(
+        --color-surface-compliments-green-1
+    );
+
+    /* Surface semantic states */
+    --color-surface-positive: var(--color-surface-positive);
+    --color-surface-negative: var(--color-surface-negative);
+
+    /* Text tokens */
+    --color-text-primary: var(--color-text-primary);
+    --color-text-secondary: var(--color-text-secondary);
+    --color-text-contrast: var(--color-text-contrast);
+    --color-text-invert: var(--color-text-invert);
+
+    /* Border tokens */
+    --color-border-primary: var(--color-border-primary);
+    --color-border-secondary: var(--color-border-secondary);
+    --color-border-invert: var(--color-border-invert);
+    --color-border-brand: var(--color-border-brand);
+
+    /* Icon tokens */
+    --color-icon-primary: var(--color-icon-primary);
+    --color-icon-invert: var(--color-icon-invert);
+
+    /* Component tokens - Button */
+    --color-button-primary: var(--color-button-primary);
+    --color-button-primary-hover: var(--color-button-primary-hover);
+    --color-button-primary-focused: var(--color-button-primary-focused);
+    --color-button-primary-pressed: var(--color-button-primary-pressed);
+    --color-button-secondary: var(--color-button-secondary);
+    --color-button-secondary-hover: var(--color-button-secondary-hover);
+    --color-button-secondary-focused: var(--color-button-secondary-focused);
+    --color-button-secondary-pressed: var(--color-button-secondary-pressed);
+    --color-button-all-disabled: var(--color-button-all-disabled);
+}
