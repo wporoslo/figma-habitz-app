@@ -39,7 +39,10 @@ function ButtonDemo() {
 							<span className="text-sm text-text-contrast">focused</span>
 						</div>
 						<div className="flex flex-col items-center gap-2">
-							<Button variant="primary" className="active:bg-button-primary-pressed">
+							<Button
+								variant="primary"
+								className="active:bg-button-primary-pressed"
+							>
 								button
 							</Button>
 							<span className="text-sm text-text-contrast">pressed</span>
