@@ -5,6 +5,7 @@ import {
 	ClipboardType,
 	Home,
 	Menu,
+	MousePointerClick,
 	Network,
 	SquareFunction,
 	StickyNote,
