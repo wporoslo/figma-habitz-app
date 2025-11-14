@@ -100,10 +100,10 @@ function App() {
 					{features.map((feature) => (
 						<div
 							key={feature.title}
-							className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10"
+							className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6 hover:border-magenta-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-magenta-500/10"
 						>
 							<div className="mb-4">{feature.icon}</div>
-							<h3 className="text-xl font-semibold text-white mb-3">
+							<h3 className="text-xl font-bold text-magenta-500 mb-3" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
 								{feature.title}
 							</h3>
 							<p className="text-gray-400 leading-relaxed">
